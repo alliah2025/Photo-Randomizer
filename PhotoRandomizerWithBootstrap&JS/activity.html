@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Info Box</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body class="container py-4 text-center">
+
+  <div id="squareBox" class="border p-3 bg-light mb-3">
+    Click a button below
+  </div>
+
+  <div class="d-flex justify-content-center gap-2">
+    <button class="btn btn-primary" id="infoBtn">INFO</button>
+    <button class="btn btn-success" id="subjectBtn">SUBJECTS</button>
+  </div>
+
+  <script>
+    const squareBox = document.getElementById("squareBox");
+    const infoBtn = document.getElementById("infoBtn");
+    const subjectBtn = document.getElementById("subjectBtn");
+
+    infoBtn.addEventListener("click", () => {
+      squareBox.innerHTML = "";
+
+      const images = ["image1.jpg", "image2.jpg", "image3.jpg"];
+      const randomImg = images[Math.floor(Math.random() * images.length)];
+
+      const img = document.createElement("img");
+      img.src = randomImg;
+      img.alt = "Student";
+      img.classList.add("img-fluid", "mb-3", "rounded");
+      squareBox.appendChild(img);
+
+      squareBox.innerHTML += `
+        <p>Name: Alliah Mahilum</p>
+        <p>Age: 20 years old</p>
+        <p>Course: BS Information Technology</p>
+        <p>Year Level: 3rd Year</p>
+        <p>Hobbies: Reading & Coding</p>
+      `;
+    });
+
+    subjectBtn.addEventListener("click", () => {
+      squareBox.innerHTML = `
+        <h5>Subjects</h5>
+        <p>IT 8/L - Advanced Database Systems</p>
+        <p>IT 9/L - Network Technologies 2</p>
+        <p>IT 10/L - Information Assurance and Security 1</p>
+        <p>IT 11/L - Web Systems and Technologies</p>
+        <p>IT 12/L - Multimedia Systems</p>
+        <p>GE-ET - Ethics</p>
+        <p>IT E3/L - IT Elective 3</p>
+      `;
+    });
+  </script>
+
+</body>
+</html>
